@@ -123,6 +123,9 @@ public class Conditionals {
     // Dispatch is valid if: supervisorApproved is true AND driverLicenseValid is true AND (cargoWeight <= 10000 OR hazardPermitIsPresent is true)
     public boolean canDispatchShipment(boolean supervisorApproved, boolean driverLicenseValid, double cargoWeight, boolean hazardPermitIsPresent) {
         // TODO: Combine logical conditions to evaluate dispatch validity
+        if (supervisorApproved && driverLicenseValid && (cargoWeight <= 10000 || hazardPermitIsPresent)){
+            return true;
+        }
         return false;
     }
 
@@ -133,13 +136,26 @@ public class Conditionals {
     // Any other tier: No discount
     public double calculateTripCost(String customerTier, double distance) {
         // TODO: Calculate and return final cost
-        return 0.0;
+       double baseCost = distance * 2.0;
+       if (customerTier.equals("VIP")){
+           return baseCost * 0.8;
+       } else if (customerTier.equals("REGULAR")) {
+           return baseCost * 0.9;
+       } else {
+           return baseCost;
+       }
     }
 
     // Problem 13: Clamp a gauge reading within safe min/max limits
     public int clampGaugeReading(int value, int minLimit, int maxLimit) {
         // TODO: If value < minLimit return minLimit. If value > maxLimit return maxLimit. Otherwise return value.
-        return 0;
+        if (value < minLimit){
+            return minLimit;
+        } else if (value > maxLimit) {
+            return maxLimit;
+        } else {
+            return value;
+        }
     }
 
     // Problem 14: Determine dynamic parking fee rate per hour
@@ -149,13 +165,24 @@ public class Conditionals {
     // If hours <= 0: return 0.0 (Invalid input)
     public double calculateParkingFee(int hours) {
         // TODO: Calculate total fee based on tiered hourly logic
-        return 0.0;
+        if (hours <= 0) {
+            return 0.0;
+        } else if (hours <= 2) {
+            return hours * 5.0;
+        } else if (hours <= 8) {
+            return hours * 4.0;
+        } else {
+            return hours * 3.0;
+        }
     }
 
     // Problem 15: Validate a complete user registration entry
     // Valid if username is not null AND username length >= 5 AND age >= 18 AND age <= 100
     public boolean isValidUserRegistration(String username, int age) {
         // TODO: Return true if all criteria are satisfied, safely handling null username
+        if (username != null && username.length() >= 5 && age >= 18 && age <= 100){
+            return true;
+        }
         return false;
     }
 }
